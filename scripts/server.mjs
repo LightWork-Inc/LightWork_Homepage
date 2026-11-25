@@ -3,6 +3,7 @@ import { watch } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { renderHomePage, renderPortfolioError, renderPortfolioPage } from './portfolio.mjs';
 
 const project = path.resolve(fileURLToPath(new URL('../', import.meta.url)));
 const isPreview = process.argv.includes('--dist');
@@ -14,10 +15,14 @@ const session = Date.now().toString(36);
 let revision = 0;
 let reloadTimer;
 let watcher;
-const publicFile = (relative) => ['index.html', 'styles.css', 'app.js', 'theme.js'].includes(relative)
+const siteFiles = ['index.html', 'portfolio.html', 'styles.css', 'portfolio.css', 'app.js', 'portfolio.js', 'theme.js'];
+const publicFile = (relative) => siteFiles.includes(relative)
   || (/^assets\/[a-zA-Z0-9_./-]+$/.test(relative)
     && !relative.split('/').some((segment) => segment === '.' || segment === '..'))
-  || (!isPreview && ['design/reference.preview.html', 'design/reference.fragment.html'].includes(relative));
+  || (!isPreview && (['design/reference.preview.html', 'design/reference.fragment.html'].includes(relative)
+    || /^design\/[a-z0-9-]+\.mockup\.(html|css)$/.test(relative)));
+// Portfolio records are not served directly, but saving them refreshes the rendered page.
+const watchedFile = (relative) => publicFile(relative) || /^content\/[a-z0-9-]+\.json$/.test(relative);
 const reloadMessage = () => `data: ${JSON.stringify(`${session}:${revision}`)}\n\n`;
 const reloadScript = `<script>
 (() => {
@@ -50,19 +55,41 @@ const server = http.createServer(async (request, response) => {
       return;
     }
     const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
-    // Only serve the public site and the two original design references.
+    // Only serve the public site, the original design references and review mockups.
     const allowed = publicFile(relative);
     const filename = path.resolve(root, relative);
     if (!allowed || !filename.startsWith(root + path.sep)) {
       response.writeHead(404).end('Not found');
       return;
     }
-    let body = await readFile(filename);
+    let body;
+    let status = 200;
+    if (!isPreview && relative === 'portfolio.html') {
+      // Render records on every request, drafts included, so saved edits show immediately.
+      try {
+        body = (await renderPortfolioPage({ includeDrafts: true })).html;
+      } catch (error) {
+        status = 500;
+        body = renderPortfolioError(error);
+        console.error(error.message);
+      }
+    } else if (!isPreview && relative === 'index.html') {
+      // Recent records on the home page follow content/portfolio.json the same way.
+      // If the records need fixing, the page still opens with the recent records last saved in index.html.
+      try {
+        body = (await renderHomePage({ includeDrafts: true })).html;
+      } catch (error) {
+        body = await readFile(filename);
+        console.error(error.message);
+      }
+    } else {
+      body = await readFile(filename);
+    }
     if (!isPreview && path.extname(filename) === '.html') {
       const html = body.toString('utf8');
       body = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, `${reloadScript}</body>`) : html + reloadScript;
     }
-    response.writeHead(200, { 'Content-Type': mime[path.extname(filename)] || 'application/octet-stream', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+    response.writeHead(status, { 'Content-Type': mime[path.extname(filename)] || 'application/octet-stream', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
     response.end(request.method === 'HEAD' ? undefined : body);
   } catch (error) {
     response.writeHead(error.code === 'ENOENT' ? 404 : 400).end('Unable to serve this request');
@@ -78,7 +105,7 @@ server.listen(port, isPreview ? '127.0.0.1' : '0.0.0.0', () => {
   console.log(`LIGHTWORK ${isPreview ? 'preview' : 'development'}: http://localhost:${port}`);
   if (!isPreview) {
     watcher = watch(project, { recursive: true }, (_event, filename) => {
-      if (!filename || !publicFile(filename.toString().replaceAll('\\', '/'))) return;
+      if (!filename || !watchedFile(filename.toString().replaceAll('\\', '/'))) return;
       clearTimeout(reloadTimer);
       reloadTimer = setTimeout(() => {
         revision += 1;

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2b54">
+  <meta name="robots" content="noindex">
+  <title>포트폴리오 · 검토용 시안 | 라이트워크</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/lightwork-logo-color.svg">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/design/portfolio.mockup.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <div class="review-bar"><strong>DESIGN PREVIEW</strong>포트폴리오 목록 페이지 검토용 시안 · 민원팩토리 외 항목과 분류는 자리표시 예시입니다.</div>
+  <header class="site-header wrap">
+    <a class="brand" href="/" aria-label="라이트워크 첫 화면">
+      <img class="logo-light" src="/assets/brand/lightwork-logo-color.svg" width="31" height="34" alt="">
+      <img class="logo-dark" src="/assets/brand/lightwork-logo-white.svg" width="31" height="34" alt="">
+      <span class="wordmark">LIGHT<span>WORK</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/#about">라이트워크</a>
+      <a href="/#minwon">민원팩토리</a>
+      <a href="/design/portfolio.mockup.html" aria-current="page">포트폴리오</a>
+      <a class="contact-link" href="/#contact">문의 안내 <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false" title="다크 모드로 전환" hidden>
+      <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.3A8.6 8.6 0 0 1 10.7 3.5a8.6 8.6 0 1 0 9.8 9.8Z"/></svg>
+      <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero wrap" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">PORTFOLIO</p>
+        <h1 id="page-title"><span>일을 가볍게 만드는,</span><span class="accent">라이트워크의 작업들.</span></h1>
+      </div>
+      <div class="page-hero-copy">
+        <p>라이트워크가 고민하고 만들어온 서비스와 프로젝트를 소개합니다.</p>
+        <p class="about-first-step">새로운 작업이 생기면 이곳에 차례로 기록합니다.</p>
+      </div>
+    </section>
+
+    <section class="works wrap" aria-labelledby="works-title">
+      <div class="works-toolbar">
+        <div><p class="eyebrow">ALL WORKS</p><h2 id="works-title">작업 모아보기</h2></div>
+        <div class="filter" role="group" aria-label="분류별로 보기" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">전체 <span class="filter-count"></span></button>
+          <button type="button" data-filter="service" aria-pressed="false">서비스 <span class="filter-count"></span></button>
+          <button type="button" data-filter="project" aria-pressed="false">프로젝트 <span class="filter-count"></span></button>
+          <button type="button" data-filter="record" aria-pressed="false">연구·기록 <span class="filter-count"></span></button>
+        </div>
+      </div>
+      <p class="works-status visually-hidden" aria-live="polite"></p>
+
+      <ul class="works-grid">
+        <li class="work-card is-featured" data-category="service">
+          <div>
+            <p class="work-kicker"><span>FEATURED</span> SERVICE 01</p>
+            <h3><img src="/assets/brand/minwon-factory-icon-v2.png" width="46" height="46" alt="">민원팩토리</h3>
+            <p class="work-tagline">민원 업무에, 더 나은 여유를.</p>
+            <p class="work-copy">기관 내부 환경에 설치해 사용하는 온프레미스 방식의 민원 답변 지원 시스템입니다. 접수된 민원을 정리하고 AI로 답변 초안을 준비하며, 담당자가 검토·수정해 파일로 내려받는 흐름을 연결합니다.</p>
+            <ul class="work-tags" aria-label="민원팩토리 분류">
+              <li>서비스</li><li>온프레미스</li><li>AI 답변 초안</li>
+            </ul>
+            <a class="service-action" href="/design/portfolio-detail.mockup.html">민원팩토리 자세히 보기 <span aria-hidden="true">→</span></a>
+          </div>
+          <figure class="work-figure">
+            <a class="work-thumb is-shot" href="/design/portfolio-detail.mockup.html" tabindex="-1" aria-hidden="true"><img src="/assets/screenshots/minwon-answer-result.png" width="1913" height="917" loading="lazy" decoding="async" alt=""></a>
+            <figcaption>민원팩토리 실제 화면 · 샘플 데이터</figcaption>
+          </figure>
+        </li>
+
+        <li class="work-card" data-category="project">
+          <div class="work-thumb pattern-orbit" aria-hidden="true"><span>IMAGE 16:10</span></div>
+          <p class="work-meta"><span class="work-category">프로젝트</span><span class="sample-badge">예시</span></p>
+          <h3>프로젝트 이름</h3>
+          <p class="work-desc">함께 해결한 업무와 그 과정을 한두 문장으로 소개합니다.</p>
+          <p class="work-foot">분야 · 연도</p>
+        </li>
+
+        <li class="work-card" data-category="project">
+          <div class="work-thumb pattern-lines" aria-hidden="true"><span>IMAGE 16:10</span></div>
+          <p class="work-meta"><span class="work-category">프로젝트</span><span class="sample-badge">예시</span></p>
+          <h3>프로젝트 이름</h3>
+          <p class="work-desc">대표 이미지와 함께 진행 범위와 역할을 간단히 설명합니다.</p>
+          <p class="work-foot">분야 · 연도</p>
+        </li>
+
+        <li class="work-card" data-category="record">
+          <div class="work-thumb pattern-grid" aria-hidden="true"><span>IMAGE 16:10</span></div>
+          <p class="work-meta"><span class="work-category">연구·기록</span><span class="sample-badge">예시</span></p>
+          <h3>기록 제목</h3>
+          <p class="work-desc">개발 과정이나 연구 내용을 정리해 공유하는 자리입니다.</p>
+          <p class="work-foot">주제 · 연도</p>
+        </li>
+      </ul>
+      <p class="works-empty" hidden>선택한 분류의 항목이 아직 없습니다.</p>
+    </section>
+
+    <div class="works-cta wrap">
+      <div class="service-availability">
+        <p><strong>함께 가볍게 만들고 싶은 업무가 있으신가요?</strong><span>민원팩토리 이용·도입 문의와 라이트워크 협업 제안은 문의 안내를 참고해 주세요.</span></p>
+        <a class="availability-button" href="/#contact">문의 안내 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer wrap">
+    <div class="company-info">
+      <p class="company-name">주식회사 라이트워크</p>
+      <dl class="company-details">
+        <div><dt>대표</dt><dd>김수빈</dd></div>
+        <div><dt>사업자등록번호</dt><dd>161-86-04101</dd></div>
+        <div class="company-address"><dt>주소</dt><dd>부산광역시 사하구 하신중앙로 324 2층 C-5호</dd></div>
+        <div><dt>이메일</dt><dd><a href="mailto:biz@lightwork.co.kr">biz@lightwork.co.kr</a></dd></div>
+      </dl>
+    </div>
+    <div class="footer-bottom"><a class="brand" href="/" aria-label="라이트워크 첫 화면"><img class="logo-light" src="/assets/brand/lightwork-logo-color.svg" width="24" height="26" alt=""><img class="logo-dark" src="/assets/brand/lightwork-logo-white.svg" width="24" height="26" alt=""><span class="wordmark">LIGHT<span>WORK</span></span></a><p>일을 가볍게. 시간을 당신에게.</p></div>
+  </footer>
+
+  <script>
+    // Category filter: without JavaScript every item stays visible and the filter stays hidden.
+    (() => {
+      const filter = document.querySelector('.filter');
+      const buttons = [...filter.querySelectorAll('button')];
+      const cards = [...document.querySelectorAll('.work-card')];
+      const status = document.querySelector('.works-status');
+      const empty = document.querySelector('.works-empty');
+      const matches = (card, value) => value === 'all' || card.dataset.category === value;
+
+      buttons.forEach((button) => {
+        button.querySelector('.filter-count').textContent = cards.filter((card) => matches(card, button.dataset.filter)).length;
+      });
+      function apply(value, announce) {
+        let shown = 0;
+        cards.forEach((card) => {
+          card.hidden = !matches(card, value);
+          if (!card.hidden) shown += 1;
+        });
+        buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === value)));
+        empty.hidden = shown > 0;
+        if (announce) status.textContent = `${shown}개 항목을 표시합니다.`;
+      }
+      filter.addEventListener('click', (event) => {
+        const button = event.target.closest('button');
+        if (button) apply(button.dataset.filter, true);
+      });
+      filter.hidden = false;
+      apply('all', false);
+    })();
+  </script>
+</body>
+</html>

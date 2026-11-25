@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b2b54">
-  <meta name="description" content="일을 가볍게. 당신의 시간을 돌려드립니다. 라이트워크와 첫 서비스 민원팩토리를 소개합니다.">
+  <meta name="description" content="민원 답변부터 팀의 문서·업무 관리까지, 손이 많이 가는 일을 맡아 줄 AI 소프트웨어와 업무 에이전트를 직접 기획하고 개발합니다.">
   <title>라이트워크 | 일을 가볍게, 시간을 당신에게</title>
   <link rel="canonical" href="https://lightwork.co.kr/">
   <meta name="naver-site-verification" content="dc12537d929143d272e255eefe478ef4b8597538">
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="라이트워크">
   <meta property="og:title" content="라이트워크 | 일을 가볍게, 시간을 당신에게">
-  <meta property="og:description" content="일을 가볍게. 당신의 시간을 돌려드립니다. 라이트워크와 첫 서비스 민원팩토리를 소개합니다.">
+  <meta property="og:description" content="민원 답변부터 팀의 문서·업무 관리까지, 손이 많이 가는 일을 맡아 줄 AI 소프트웨어와 업무 에이전트를 직접 기획하고 개발합니다.">
   <meta property="og:url" content="https://lightwork.co.kr/">
   <meta property="og:image" content="https://lightwork.co.kr/assets/brand/lightwork-logo-color.svg">
   <link rel="icon" href="./favicon.ico" sizes="48x48">
@@ -21,158 +21,502 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/brand/favicon-192x192.png">
   <link rel="icon" type="image/svg+xml" href="./assets/brand/lightwork-logo-color.svg">
   <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
   <script src="./theme.js"></script>
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">본문 바로가기</a>
-  <header class="site-header wrap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="lw-logo" viewBox="1457.72608 133.72608 97.54784 103.52384">
+    <path style="fill: var(--logo-l, var(--logo-ink))" d="M1478.888 138.798 C1484.982 138.798 1493.065 138 1494.352 145.865 C1494.514 146.856 1494.855 147.71 1494.665 148.734 C1494.497 149.641 1494.303 151.155 1493.544 151.785 C1492.659 152.518 1490.799 152.15 1489.736 152.15 C1486.144 152.15 1481.831 152.075 1480.192 155.957 C1479.58 157.408 1479.723 158.958 1479.723 160.495 C1479.723 163.276 1479.723 166.058 1479.723 168.839 C1479.723 178.575 1479.723 188.311 1479.723 198.046 C1479.723 201.662 1479.723 205.278 1479.723 208.894 C1479.723 212.444 1479.516 215.363 1482.565 217.735 C1484.963 219.6 1488.566 218.908 1491.405 218.908 C1492.086 218.908 1493.162 218.721 1493.804 219.013 C1494.522 219.339 1494.326 220.394 1494.326 220.994 C1494.326 223.162 1494.927 225.046 1495.865 226.966 C1496.447 228.159 1497.238 229.54 1498.185 230.487 C1498.494 230.795 1499.201 230.932 1498.785 231.347 C1494.472 231.826 1489.906 231.425 1485.564 231.425 C1482.69 231.425 1479.762 231.566 1476.958 230.852 C1470.205 229.13 1464.805 223.636 1463.529 216.744 C1462.807 212.85 1463.45 208.266 1463.45 204.305 C1463.45 195.404 1463.45 186.503 1463.45 177.601 C1463.45 175.098 1463.45 172.595 1463.45 170.091 C1463.45 161.629 1462 152.107 1467.544 144.979 C1468.894 143.243 1470.781 141.994 1472.63 140.884 C1474.529 139.745 1476.64 138.871 1478.888 138.798 Z"/>
+    <path style="fill: #14b8a6" d="M1504.34 175.933 C1507.233 176.026 1510.311 178.001 1510.937 181.018 C1511.417 183.327 1511.016 186.094 1511.016 188.45 C1511.016 193.457 1511.016 198.463 1511.016 203.47 C1511.016 205.417 1511.016 207.365 1511.016 209.312 C1511.016 209.887 1510.804 211.082 1511.276 211.554 C1511.81 212.088 1512.353 211.209 1512.606 210.902 C1513.503 209.82 1514.547 208.964 1515.344 207.799 C1517.398 204.798 1520.969 200.919 1525.045 201.958 C1528.239 202.772 1530.29 205.661 1532.217 208.138 C1532.931 209.057 1533.872 209.846 1534.694 210.668 C1534.818 210.792 1535.577 211.767 1535.867 211.476 C1536.263 211.081 1536.05 209.79 1536.05 209.312 C1536.05 207.303 1536.487 205.329 1536.128 203.392 C1535.742 201.305 1536.05 198.914 1536.05 196.794 C1536.05 191.656 1535.155 185.566 1536.545 180.6 C1537.63 176.727 1541.972 175.092 1545.594 176.402 C1551 178.357 1550.236 183.689 1550.236 188.45 C1550.236 197.351 1550.236 206.252 1550.236 215.153 C1550.236 220.215 1550.713 225.335 1546.559 229 C1545.5 229.725 1544.541 230.367 1543.3 230.747 C1536.99 232.679 1532.935 228.201 1529.061 223.811 C1527.751 222.326 1526.515 220.847 1525.097 219.43 C1524.728 219.06 1524.05 217.903 1523.507 217.839 C1522.994 217.779 1522.478 218.503 1522.177 218.804 C1520.908 220.072 1519.894 221.504 1518.63 222.768 C1516.354 225.043 1514.454 228.248 1511.694 230.017 C1507.077 232.976 1500.23 230.497 1498.133 225.532 C1496.361 221.334 1497.247 215.852 1497.247 211.398 C1497.247 204.722 1497.247 198.046 1497.247 191.37 C1497.247 188.198 1496.747 184.555 1497.325 181.435 C1497.945 178.085 1501.093 176.037 1504.34 175.933 Z"/>
+  </symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5Zm7 12.5c.3 2 1.2 2.9 3.2 3.2-2 .3-2.9 1.2-3.2 3.2-.3-2-1.2-2.9-3.2-3.2 2-.3 2.9-1.2 3.2-3.2Z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
     <a class="brand" href="#home" aria-label="라이트워크 첫 화면">
-      <img class="logo-light" src="./assets/brand/lightwork-logo-color.svg" width="31" height="34" alt="">
-      <img class="logo-dark" src="./assets/brand/lightwork-logo-white.svg" width="31" height="34" alt="">
+      <svg aria-hidden="true"><use href="#lw-logo"/></svg>
       <span class="wordmark">LIGHT<span>WORK</span></span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#about">라이트워크</a>
-      <a href="#minwon">민원팩토리</a>
-      <a class="contact-link" href="#contact">문의 안내 <span aria-hidden="true">↗</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>메뉴</button>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="#about" data-spy="about">회사 소개</a>
+      <a href="#products" data-spy="products">제품</a>
+      <a href="portfolio.html" data-spy="records">포트폴리오</a>
+      <a class="nav-cta" href="#contact">문의하기</a>
     </nav>
-    <button class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false" title="다크 모드로 전환" hidden>
-      <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.3A8.6 8.6 0 0 1 10.7 3.5a8.6 8.6 0 1 0 9.8 9.8Z"/></svg>
-      <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-    </button>
-  </header>
+    <button class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false" title="다크 모드로 보기"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.3A8.6 8.6 0 0 1 10.7 3.5a8.6 8.6 0 1 0 9.8 9.8Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+  </div>
+</header>
 
-  <main id="main" tabindex="-1">
-    <section class="hero wrap" id="home" aria-labelledby="main-title" tabindex="-1">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <p class="eyebrow">MAKE ROOM FOR WHAT MATTERS</p>
-          <h1 id="main-title"><span>일을 가볍게.</span><span class="accent">당신의 시간을</span><span>돌려드립니다.</span></h1>
-          <p class="hero-copy">반복되는 업무에는 더 적은 시간을.<br>정말 중요한 일에는 더 많은 시간을.<br>라이트워크가 만들어가는 일의 새로운 기준입니다.</p>
-          <div class="actions">
-            <a class="primary-link" href="#minwon">민원팩토리 알아보기 <span aria-hidden="true">→</span></a>
-            <button class="text-button" type="button" data-dialog="about" aria-haspopup="dialog">라이트워크의 생각</button>
-          </div>
+<main id="main" tabindex="-1">
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <canvas class="mesh" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="status"><span class="dot" aria-hidden="true"></span>AI SOFTWARE · AGENT DEVELOPMENT</p>
+        <h1 id="hero-title"><span class="line"><span>일을 가볍게 하는</span></span><span class="line"><span><em>AI 소프트웨어</em>를</span></span><span class="line"><span>만듭니다.</span></span></h1>
+        <p class="lead">민원 답변부터 팀의 문서·업무 관리까지, 손이 많이 가는 일을 맡아 줄 <strong>AI 소프트웨어와 업무 에이전트</strong>를 직접 기획하고 개발합니다.</p>
+        <div class="actions">
+          <a class="btn primary" href="#products">개발한 제품 보기 <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn ghost" href="#contact">개발 협업 문의</a>
         </div>
-        <div class="brand-art" role="img" aria-label="라이트워크 로고를 중심으로 반복에서 몰입으로, 일을 가볍게, 당신에게 돌아오는 시간이라는 메시지를 담은 브랜드 그래픽">
-          <div class="orbit"><div class="core"><img class="logo-light" src="./assets/brand/lightwork-logo-color.svg" width="88" height="98" alt=""><img class="logo-dark" src="./assets/brand/lightwork-logo-white.svg" width="88" height="98" alt=""></div></div>
-          <div class="float float-one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>반복에서 몰입으로</div>
-          <div class="float float-two"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4c-7-3-16 4-13 11S23 11 20 4ZM4 21 16 9M7 15h6"/></svg>일을 가볍게</div>
-          <div class="float float-three"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>당신에게 돌아오는 시간</div>
-          <p class="art-note">A LITTLE LESS WORK. A LITTLE MORE LIFE.</p>
+        <p class="hero-products-label">OUR PRODUCTS</p>
+        <ul class="hero-products">
+          <li><a href="#minwon"><img src="assets/brand/minwon-icon.png" width="38" height="38" alt=""><span><b>민원팩토리</b><span>온프레미스 로컬 LLM 기반 민원 답변 지원</span></span></a></li>
+          <li><a href="#lightwork"><img src="assets/brand/lightwork_program.png" width="38" height="38" alt=""><span><b>라이트워크</b><span>AI 비서가 있는 팀 업무 프로그램</span></span></a></li>
+        </ul>
+      </div>
+      <div class="loop-wrap">
+        <div class="loop" role="img" aria-label="라이트워크 로고를 중심으로 AI 에이전트가 요청을 이해하고, 계획하고, 실행하고, 결과를 알려 주는 흐름을 표현한 브랜드 그래픽">
+          <svg class="ticks" viewBox="0 0 420 420" aria-hidden="true"><circle cx="210" cy="210" r="198" fill="none" stroke="rgba(148,197,214,.35)" stroke-width="6" stroke-dasharray="1.5 11.5"/></svg>
+          <svg class="inner" viewBox="0 0 420 420" aria-hidden="true"><circle cx="210" cy="210" r="110" fill="none" stroke="rgba(148,197,214,.28)" stroke-width="1" stroke-dasharray="4 7"/></svg>
+          <svg viewBox="0 0 420 420" aria-hidden="true"><circle cx="210" cy="210" r="150" fill="none" stroke="rgba(148,197,214,.26)" stroke-width="1.5"/></svg>
+          <svg class="comet" viewBox="0 0 420 420" aria-hidden="true">
+            <circle cx="210" cy="210" r="150" fill="none" stroke="#3ce7d2" stroke-opacity=".35" stroke-width="2" stroke-dasharray="160 783"/>
+            <circle cx="210" cy="210" r="150" fill="none" stroke="#3ce7d2" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="20 923" stroke-dashoffset="-140"/>
+          </svg>
+          <div class="core"><svg aria-hidden="true"><use href="#lw-logo"/></svg></div>
+          <span class="node n1"><small>UNDERSTAND</small><b>이해</b></span>
+          <span class="node n2"><small>PLAN</small><b>계획</b></span>
+          <span class="node n3"><small>ACT</small><b>실행</b></span>
+          <span class="node n4"><small>REPORT</small><b>보고</b></span>
+          <span class="chip-float c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-4 3v-3H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>요청은 대화로</span>
+          <span class="chip-float c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>반복은 AI에게</span>
+          <span class="chip-float c3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>시간을 당신에게</span>
+        </div>
+        <p class="loop-steps" aria-hidden="true">
+          <span><b>이해</b>요청과 업무 맥락을 읽습니다</span>
+          <span><b>계획</b>필요한 단계를 나눠 계획합니다</span>
+          <span><b>실행</b>계획한 작업을 차례로 실행합니다</span>
+          <span><b>보고</b>처리한 결과를 알려 줍니다</span>
+          <span class="static"><b>이해 → 계획 → 실행 → 보고</b></span>
+        </p>
+        <p class="art-note">BRAND GRAPHIC · <span class="ko">실제 제품 화면이 아닙니다</span></p>
+      </div>
+    </div>
+    <div class="wrap hero-foot"><span>LESS ROUTINE. MORE TIME.</span><button class="motion-toggle" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>움직임 멈추기</span></button></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <ul>
+        <li><span class="mono">AI</span>AI 소프트웨어 개발</li>
+        <li><span class="mono">AGENT</span>업무 에이전트</li>
+        <li><span class="mono">LLM</span>생성형 AI 업무 자동화</li>
+        <li><span class="mono">ON-PREMISE</span>기관 내부 설치형</li>
+        <li><span class="mono">LOCAL LLM</span>로컬 LLM 민원 답변</li>
+        <li><span class="mono">SECURITY</span>폐쇄망 · 암호화 저장</li>
+        <li><span class="mono">CLOUD</span>팀 협업 프로그램</li>
+        <li><span class="mono">APP</span>Windows 데스크톱 앱</li>
+      </ul>
+      <ul aria-hidden="true">
+        <li><span class="mono">AI</span>AI 소프트웨어 개발</li>
+        <li><span class="mono">AGENT</span>업무 에이전트</li>
+        <li><span class="mono">LLM</span>생성형 AI 업무 자동화</li>
+        <li><span class="mono">ON-PREMISE</span>기관 내부 설치형</li>
+        <li><span class="mono">LOCAL LLM</span>로컬 LLM 민원 답변</li>
+        <li><span class="mono">SECURITY</span>폐쇄망 · 암호화 저장</li>
+        <li><span class="mono">CLOUD</span>팀 협업 프로그램</li>
+        <li><span class="mono">APP</span>Windows 데스크톱 앱</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about-head">
+        <div data-reveal>
+          <p class="eyebrow">ABOUT LIGHTWORK</p>
+          <h2 id="about-title">라이트워크는<br><span class="hl">AI 소프트웨어를 만드는</span><br>개발 회사입니다.</h2>
+        </div>
+        <div data-reveal>
+          <p class="big-lead">현장에서 매일 반복되는 일을 먼저 들여다보고, <strong>어디까지 AI에게 맡길 수 있는지</strong>부터 설계합니다.</p>
+          <p class="big-lead"><strong>지긋지긋한 반복 업무에서 해방시켜 드리고 싶습니다.</strong></p>
         </div>
       </div>
-      <div class="hero-bottom"><span>LESS ROUTINE. MORE TIME.</span><a href="#minwon">우리의 첫 이야기 <span aria-hidden="true">↓</span></a></div>
-    </section>
 
-    <section class="about wrap" id="about" aria-labelledby="about-title" tabindex="-1">
-      <div class="about-heading">
-        <p class="eyebrow">ABOUT LIGHTWORK</p>
-        <h2 id="about-title">더 중요한 일에<br><span class="accent">시간을 쓸 수 있도록.</span></h2>
-      </div>
-      <div class="about-copy">
-        <p>라이트워크는 사람들이 반복되는 업무에 쓰는 시간을 줄이는 방법을 고민합니다.</p>
-        <p class="about-first-step">민원팩토리는 그 첫걸음입니다.</p>
-      </div>
-    </section>
-
-    <section class="service" id="minwon" aria-labelledby="service-title" tabindex="-1">
-      <div class="wrap">
-        <p class="section-label"><span>01</span> OUR SERVICE</p>
-        <div class="service-grid">
-          <div>
-            <p class="service-kicker"><img class="service-icon" src="./assets/brand/minwon-factory-icon-v2.png" width="28" height="28" alt="">민원팩토리</p>
-            <h2 id="service-title">민원 업무에,<br>더 나은 여유를.</h2>
-            <p class="service-copy">기관 내부 환경에 설치해 사용하는 온프레미스 방식의 민원 답변 지원 시스템입니다. 접수된 민원을 정리하고 AI로 답변 초안을 준비하며, 담당자가 검토·수정해 파일로 내려받는 흐름을 연결합니다.</p>
-            <a class="service-action workflow-link" href="#minwon-workflow">민원팩토리 업무 흐름 살펴보기 <span aria-hidden="true">↓</span></a>
+      <div class="cap-grid">
+        <article class="cap" data-reveal>
+          <div class="cap-top">
+            <div class="cap-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4.5"/><circle class="pulse" cx="6" cy="7" r="2.2"/><circle class="pulse d2" cx="26" cy="9" r="2.2"/><circle class="pulse d3" cx="16" cy="27" r="2.2"/><path d="M7.7 8.6 12.6 13M24.3 10.4l-4.6 3.4M16 20.5v4.3"/></svg></div>
+            <span class="cap-tag">AGENT</span>
           </div>
-          <figure class="product-figure">
-            <div class="product-poster" role="img" aria-label="AI와 함께 민원 답변을 준비하는 민원팩토리 브랜드 소개 그래픽">
-              <div class="poster-lines" aria-hidden="true"></div>
-              <div class="poster-top"><span>LIGHTWORK / SERVICE 01</span><img class="logo-light" src="./assets/brand/lightwork-logo-color.svg" alt="" width="24" height="26"><img class="logo-dark" src="./assets/brand/lightwork-logo-white.svg" alt="" width="24" height="26"></div>
-              <div class="poster-brand"><p>AI와 함께 준비하는 민원 답변</p><div class="product-name"><img class="product-icon" src="./assets/brand/minwon-factory-icon-v2.png" width="56" height="56" alt="">민원<span>팩토리</span></div></div>
-              <div class="poster-bottom"><span>민원 입력부터 초안 작성, 검토와 내려받기까지.</span><span aria-hidden="true">↗</span></div>
+          <h3>AI 에이전트 개발</h3>
+          <p>대화의 요청을 이해하고, 필요한 작업을 단계별로 나눠 처리하는 업무 에이전트를 구현합니다.</p>
+          <div class="cap-foot"><span class="cap-foot-label">적용 제품</span><a class="cap-link" href="#lightwork"><img src="assets/brand/lightwork_program.png" width="20" height="20" alt="">라이트워크 AI 비서 <span class="arr" aria-hidden="true">↓</span></a></div>
+        </article>
+        <article class="cap" data-reveal data-delay="90">
+          <div class="cap-top">
+            <div class="cap-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="3"/><path class="write" d="M10 11h12"/><path class="write w2" d="M10 16h12"/><path class="write w3" d="M10 21h7"/></svg></div>
+            <span class="cap-tag">LLM</span>
+          </div>
+          <h3>LLM 기반 업무 자동화</h3>
+          <p>초안 작성, 문서 작성과 같은 반복되는 업무에 생성형 AI를 적용하여 자동화합니다.</p>
+          <div class="cap-foot"><span class="cap-foot-label">적용 제품</span><a class="cap-link" href="#minwon"><img src="assets/brand/minwon-icon.png" width="20" height="20" alt="">민원팩토리 <span class="arr" aria-hidden="true">↓</span></a></div>
+        </article>
+        <article class="cap" data-reveal data-delay="180">
+          <div class="cap-top">
+            <div class="cap-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="9" rx="2"/><rect x="5" y="18" width="22" height="9" rx="2"/><circle class="led" cx="10" cy="9.5" r="1.4"/><circle class="led l2" cx="10" cy="22.5" r="1.4"/><path d="M15 9.5h7M15 22.5h7"/></svg></div>
+            <span class="cap-tag">BUILD</span>
+          </div>
+          <h3>업무 환경에 맞춘 구축</h3>
+          <p>기관 내부에 설치하는 온프레미스 시스템부터 클라우드 기반 팀 협업 프로그램, Windows 데스크톱 앱까지 쓰는 환경에 맞춰 만듭니다.</p>
+          <div class="cap-foot"><span class="cap-foot-label">적용 제품</span><a class="cap-link" href="#minwon"><img src="assets/brand/minwon-icon.png" width="20" height="20" alt="">민원팩토리 <span class="arr" aria-hidden="true">↓</span></a><a class="cap-link" href="#lightwork"><img src="assets/brand/lightwork_program.png" width="20" height="20" alt="">라이트워크 <span class="arr" aria-hidden="true">↓</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section products" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <p class="eyebrow">OUR PRODUCTS</p>
+      <h2 id="products-title">직접 개발한<br><span class="hl">AI 제품</span></h2>
+        <div class="products-grid">
+          <a class="prod" href="#minwon" data-reveal>
+            <img src="assets/brand/minwon-icon.png" width="58" height="58" alt="">
+            <span><small>SERVICE 01</small><b>민원팩토리</b><span class="desc">온프레미스 로컬 LLM이 민원을 요약·분류하고 답변 초안을 작성하는 민원 답변 지원 시스템</span></span>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
+          </a>
+          <a class="prod" href="#lightwork" data-reveal data-delay="90">
+            <img src="assets/brand/lightwork_program.png" width="58" height="58" alt="">
+            <span><small>SERVICE 02</small><b>라이트워크 프로그램</b><span class="desc">팀의 문서·업무·일정·메일을 다루고, AI 비서가 요청을 처리하는 업무 프로그램</span></span>
+            <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
+          </a>
+        </div>
+    </div>
+  </section>
+
+  <section class="mf section" id="minwon" aria-labelledby="mf-title">
+    <div class="wrap">
+      <p class="eyebrow">SERVICE 01 · MINWON FACTORY</p>
+      <div class="mf-head">
+        <div data-reveal>
+          <p class="kicker" style="margin-top:18px"><img src="assets/brand/minwon-icon.png" width="36" height="36" alt="">민원팩토리<span class="pill">온프레미스 · 로컬 LLM</span></p>
+          <h2 id="mf-title" style="margin-top:18px">민원 답변 초안은 AI가,<br>최종 판단은 담당자가.</h2>
+        </div>
+        <div class="mf-copy" data-reveal>
+          <p>민원에 답하려면 내용을 읽고, 분류하고, 정해진 양식에 맞춰 문장을 써야 합니다. 민원팩토리는 이 과정의 <strong>요약·분류와 초안 작성을 기관 내부의 로컬 LLM이 맡도록</strong> 만든 온프레미스 시스템입니다.</p>
+        </div>
+      </div>
+
+      <div class="pipe-panel" data-reveal>
+        <ol class="rail" aria-label="민원팩토리 업무 흐름">
+          <li><span class="n">01 · INPUT</span><b>민원 입력</b>직접 입력하거나 엑셀·CSV 파일을 불러옵니다.</li>
+          <li><span class="n">02 · ANALYZE</span><b>AI 요약·분류 <span class="ai-badge">AI</span></b>AI가 민원을 요약·분류하고, 담당자는 답변 요지와 양식을 고릅니다.</li>
+          <li><span class="n">03 · GENERATE</span><b>AI 초안 작성 <span class="ai-badge">AI</span></b>민원과 답변 요지를 바탕으로 AI가 답변 초안을 씁니다.</li>
+          <li><span class="n">04 · REVIEW</span><b>담당자 검토</b>초안을 다듬어 최종 답변으로 확정합니다.</li>
+        </ol>
+        <p class="visually-hidden">아래 그래픽은 가로등 고장 예시 민원을 AI가 요약·분류하고, 담당자가 정한 답변 요지로 답변 초안을 작성한 뒤 담당자가 검토하는 과정을 보여 줍니다.</p>
+        <div class="pipe" aria-hidden="true">
+          <div class="pcard src">
+            <div class="pc-head"><span>민원 원문</span><span class="mono">INPUT · <span class="ko">예시</span></span></div>
+            <p class="src-text">○○로 23번길 <span class="mk">가로등이 일주일째 꺼져</span> 있습니다. 밤에 아이들이 다니는 길이라 <span class="mk">위험하니 빨리 고쳐 주세요.</span></p>
+            <p class="from"><span>직접 입력</span><span>엑셀·CSV</span></p>
+            <span class="scan"></span>
+          </div>
+          <div class="link"><i></i></div>
+          <div class="ai-stack">
+            <div class="ai-row"><span class="ai-tag"><svg><use href="#spark"/></svg>AI 요약</span><p>23번길 가로등 고장, 야간 통행 안전을 위해 수리 요청</p></div>
+            <div class="ai-row"><span class="ai-tag"><svg><use href="#spark"/></svg>AI 분류</span><p>도로·가로등 <span style="font-size:12px;opacity:.7">(카테고리 예시)</span></p></div>
+            <div class="ai-row human"><span class="ai-tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7Z"/></svg>담당자 · 답변 요지</span><p>현장 확인 후 이번 주 안에 수리</p></div>
+          </div>
+          <div class="link"><i></i></div>
+          <div class="pcard draft">
+            <div class="pc-head"><span>AI 답변 초안</span><span class="mono gen">DRAFT READY</span></div>
+            <div class="draft-text">
+              <p class="dl"><span class="no">1.</span><span><span class="t">귀하의 가정에 행복이 가득하시길 바랍니다.</span><span class="r"></span></span></p>
+              <p class="dl"><span class="no">2.</span><span><span class="t">귀하의 민원 내용은 ○○로 23번길 가로등 고장에 관한 것으로 이해됩니다.</span><span class="r"></span></span></p>
+              <p class="dl"><span class="no">3.</span><span><span class="t">귀하의 질의사항에 대해 검토한 의견은 다음과 같습니다.</span><span class="r"></span></span></p>
+              <p class="dl sub"><span class="no">가.</span><span><span class="t">해당 가로등은 현장을 확인한 뒤 이번 주 안에 수리할 예정입니다. 야간 통행에 불편을 드려 죄송합니다.</span><span class="r"></span></span></p>
+              <p class="dl"><span class="no">4.</span><span><span class="t">추가 설명이 필요한 경우 ○○구 ○○과(○○○, ☎&nbsp;○○○&#8288;-&#8288;○○○○)로 연락 주시면 친절히 안내해 드리겠습니다. 감사합니다. 끝.</span><span class="r"></span></span></p>
             </div>
-            <figcaption>민원팩토리 브랜드 그래픽 · 실제 서비스 화면이 아닙니다.</figcaption>
-          </figure>
-        </div>
-        <div class="service-bottom"><strong>사람에게 시간을 돌려주는 기술.</strong><span>라이트워크가 지향하는 변화입니다.</span></div>
-      </div>
-    </section>
-
-    <section class="workflow wrap" id="minwon-workflow" aria-labelledby="workflow-title" tabindex="-1">
-      <div class="workflow-heading">
-        <div><p class="eyebrow">MINWON FACTORY / WORKFLOW</p><h2 id="workflow-title">입력부터 검토까지, 하나의 흐름으로.</h2></div>
-        <p class="workflow-intro">AI는 초안을 준비하고,<br>담당자는 내용을 확인하고 판단합니다.</p>
-      </div>
-      <ol class="workflow-steps" aria-label="민원팩토리 업무 흐름">
-        <li><span class="step-number">01 / INPUT</span><h3>민원 입력</h3><p>직접 입력하거나<br>엑셀·CSV 파일을 불러옵니다.</p></li>
-        <li><span class="step-number">02 / PREPARE</span><h3>답변 방향 준비</h3><p>민원 요약과 카테고리를 확인하고,<br>답변 요지와 양식을 준비합니다.</p></li>
-        <li><span class="step-number">03 / GENERATE</span><h3>AI 초안 생성</h3><p>입력한 민원과 답변 방향을 바탕으로<br>답변 초안을 준비합니다.</p></li>
-        <li><span class="step-number">04 / REVIEW</span><h3>검토·수정·내려받기</h3><p>담당자가 답변을 다듬고<br>최종 답변을 선택해 활용합니다.</p></li>
-      </ol>
-
-      <section class="product-showcase" id="minwon-screen" aria-labelledby="showcase-title">
-        <div class="showcase-heading"><div><p class="eyebrow">A CLOSER LOOK</p><h2 id="showcase-title">초안에서 완성까지,<br><span>담당자의 판단을 중심에.</span></h2></div><p>민원 내용과 답변을 함께 살펴보고,<br>필요한 부분을 직접 다듬습니다.<br><strong>AI가 작성한 초안은 담당자의 검토를 거쳐 활용합니다.</strong></p></div>
-        <figure class="showcase-figure">
-          <div class="showcase-stage"><div class="showcase-label"><strong>답변 검토·수정 화면</strong><span>민원팩토리 실제 화면 · 샘플 데이터</span></div>
-            <a class="screenshot-link" href="./assets/screenshots/minwon-answer-result.png" data-screenshot aria-haspopup="dialog" aria-label="민원팩토리 답변 결과 화면 크게 보기"><img src="./assets/screenshots/minwon-answer-result.png" width="1913" height="917" loading="lazy" decoding="async" alt="민원팩토리 답변 결과 화면. 왼쪽에서 답변을 검토·수정하고 오른쪽에서 최종 답변, 민원 카테고리와 답변 요지 등을 확인합니다."></a>
+            <span class="stamp"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>담당자 검토·수정 후 확정</span>
           </div>
-          <figcaption class="showcase-caption"><span>샘플 데이터로 구성한 시연 화면입니다.<br>화면의 기관명·연락처·답변은 예시이며, 실제 민원 처리 결과가 아닙니다.</span><a class="screenshot-enlarge" href="./assets/screenshots/minwon-answer-result.png" data-screenshot aria-haspopup="dialog">화면 크게 보기 <span aria-hidden="true">↗</span></a></figcaption>
-        </figure>
-        <div class="showcase-details"><article><span aria-hidden="true">01</span><div><h3>민원과 답변을 함께 확인</h3><p>원문과 답변 요지를 참고하며<br>요청 내용을 충분히 담았는지 살펴봅니다.</p></div></article><article><span aria-hidden="true">02</span><div><h3>담당자가 직접 검토·수정</h3><p>사실관계와 처리 방향을 확인하고<br>업무에 맞는 표현으로 다듬습니다.</p></div></article><article><span aria-hidden="true">03</span><div><h3>선택한 답변을 업무에 활용</h3><p>최종 답변을 선택한 뒤 복사하거나<br>엑셀·CSV 파일로 내려받습니다.</p></div></article></div>
-      </section>
-
-      <section class="law-reference" id="minwon-reference" aria-labelledby="reference-title">
-        <div><p class="eyebrow">REFERENCE</p><h2 id="reference-title">답변 작성에 참고하는 법령.</h2></div>
-        <div class="reference-copy"><p>관련 법률을 검색하고 조문을 확인해 답변 작성에 참고합니다.</p><p class="reference-note">법령 검색은 연동 설정에 따라 이용할 수 있습니다.</p></div>
-      </section>
-      <div class="service-availability"><p><strong>기관 내부 환경에 설치하는 온프레미스 시스템</strong><span>민원팩토리 이용·도입에 관한 사항은 문의해 주세요.</span></p><a class="availability-button" href="#contact">이용 문의 <span aria-hidden="true">↓</span></a></div>
-    </section>
-
-    <section class="contact wrap" id="contact" aria-labelledby="contact-title" tabindex="-1">
-      <div class="contact-heading">
-        <p class="eyebrow">CONTACT US</p>
-        <h2 id="contact-title">어떤 업무를<br><span class="accent">더 가볍게 만들고 싶으신가요?</span></h2>
-      </div>
-      <div class="contact-copy">
-        <dl class="contact-topics">
-          <div><dt>민원팩토리 이용·도입 문의</dt><dd>사용하려는 업무와 궁금한 점을 알려주세요.</dd></div>
-          <div><dt>라이트워크 협업 제안</dt><dd>함께 해결하고 싶은 업무와 제안 내용을 알려주세요.</dd></div>
-        </dl>
-        <div class="contact-email-block">
-          <a class="contact-email" href="mailto:biz@lightwork.co.kr" aria-describedby="contact-email-help">biz@lightwork.co.kr <span aria-hidden="true">↗</span></a>
-          <p id="contact-email-help">이메일을 누르면 메일 앱에서 문의를 작성할 수 있습니다.</p>
         </div>
       </div>
-    </section>
-  </main>
-  <footer class="footer wrap">
-    <div class="company-info">
-      <p class="company-name">주식회사 라이트워크</p>
-      <dl class="company-details">
+      <p class="demo-note">작동 방식을 설명하는 그래픽입니다. 실제 화면이 아니며, 민원과 답변 문구는 예시입니다.</p>
+
+      <div class="mf-shot" id="mf-shot">
+        <figure data-reveal>
+          <div class="frame">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>민원팩토리</span></div>
+            <button class="shot-btn" type="button" data-full="assets/mf/minwon-answer-result.png" data-title="민원팩토리 답변 검토·수정 화면" data-cap="민원팩토리 실제 화면 · 샘플 데이터로 구성한 시연 화면입니다. 화면의 기관명·연락처·답변은 예시입니다.">
+              <img src="assets/mf/minwon-answer-result.png" width="1913" height="917" loading="lazy" decoding="async" alt="민원팩토리 답변 결과 화면. 왼쪽에서 AI가 쓴 답변을 검토·수정하고, 오른쪽에서 최종 답변과 민원 카테고리, 답변 요지를 확인합니다.">
+              <span class="zoom" aria-hidden="true">크게 보기 ↗</span>
+            </button>
+          </div>
+          <figcaption class="shot-cap">샘플 데이터로 구성한 시연 화면입니다. 화면의 기관명·연락처·답변은 예시이며, 실제 민원 처리 결과가 아닙니다.</figcaption>
+        </figure>
+        <div class="shot-side" data-reveal>
+          <span class="pill">실제 화면 · 샘플 데이터</span>
+          <h3>최종 검토는 직접</h3>
+          <p>AI가 생성한 답변 초안을 마지막으로 사람이 검토하여 수정합니다.</p>
+          <ul class="checks">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>최종 답변과 카테고리를 한 화면에서 확인</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>완성한 답변은 바로 복사</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>결과를 엑셀·CSV 파일로 내려받기</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sec" id="mf-security">
+        <div class="sec-copy" data-reveal>
+          <span class="pill">보안 · 온프레미스</span>
+          <h3 class="sec-title">민원 데이터는<br>기관 안에서 처리합니다.</h3>
+          <p class="sec-lead">민원팩토리는 기관 내부 서버에 설치하고, 답변 초안도 내부에서 실행되는 로컬 LLM이 만듭니다. <strong>민원 원문을 외부 AI 서비스로 보내지 않아</strong> 데이터 유출 걱정을 덜 수 있습니다.</p>
+          <ul class="sec-list">
+            <li><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M8.6 16.4a5 5 0 0 1 6.8 0"/><path d="M5.2 12.9a10 10 0 0 1 5-2.7M18.8 12.9a10 10 0 0 0-2.4-1.7"/><path d="M2 9.3a14.5 14.5 0 0 1 4.2-2.6M22 9.3A14.5 14.5 0 0 0 12 5.5"/><circle cx="12" cy="20" r="1"/></svg></span><span><b>폐쇄망 설치·운영</b><span class="sd">인터넷 연결 없이 설치하는 오프라인 설치 묶음을 제공해, 외부와 분리된 폐쇄망에서도 운영할 수 있습니다.</span></span></li>
+            <li><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg></span><span><b>암호화 저장</b><span class="sd">민원 요약·본문·답변 요지·결과와 사용자 이름·연락처는 AES-256-GCM으로 암호화해 저장합니다. 비밀번호는 Argon2 해시로만 보관합니다.</span></span></li>
+            <li><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></span><span><b>시큐어코딩</b><span class="sd">모든 DB 조회를 파라미터화된 쿼리로 처리하고, 세션 정책과 접근 권한을 보안 테스트로 확인하며 개발합니다.</span></span></li>
+          </ul>
+          <p class="sec-note">관련 법령 검색은 선택 연동입니다. 연동을 켜면 법령 조회를 위해 국가법령정보센터에 접속합니다.</p>
+        </div>
+        <figure class="net" data-reveal data-delay="90">
+          <p class="visually-hidden">기관 내부망 안에서 담당자 PC가 민원팩토리 서버에 접속하고, 서버는 같은 내부망의 로컬 LLM과 암호화된 DB를 사용합니다. 외부 AI 서비스로는 민원 원문을 보내지 않습니다.</p>
+          <div class="net-vis" aria-hidden="true">
+            <div class="net-zone">
+              <p class="net-label"><span class="mono">ON-PREMISE</span>기관 내부망</p>
+              <div class="net-flow">
+                <span class="nn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>담당자 PC</span>
+                <span class="wire"></span>
+                <span class="nn main"><img src="assets/brand/minwon-icon.png" width="26" height="26" alt="">민원팩토리 서버</span>
+                <span class="wire short"></span>
+                <span class="fork"></span>
+                <div class="nn-row">
+                  <span class="nn"><svg class="sp"><use href="#spark"/></svg>로컬 LLM</span>
+                  <span class="nn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg>DB · 암호화 저장</span>
+                </div>
+              </div>
+            </div>
+            <div class="net-out">
+              <span class="cut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span>
+              <span class="nn off">외부 AI 서비스</span>
+              <span class="cut-label">민원 원문 전송 없음</span>
+            </div>
+          </div>
+          <figcaption class="net-cap">구성을 설명하는 그림입니다. 실제 설치 구성은 기관 환경에 따라 다릅니다.</figcaption>
+        </figure>
+      </div>
+
+      <div class="logs" id="mf-logs">
+        <div class="logs-head" data-reveal>
+          <span class="pill">기록 · 보고서</span>
+          <h3 class="sec-title">누가, 언제, 무엇을 했는지<br>기록과 보고서로 남깁니다.</h3>
+        </div>
+        <div class="logs-grid">
+          <article class="log-card" data-reveal>
+            <div class="log-vis lt" aria-hidden="true">
+              <div class="vis-top"><b>접속 기록</b><span class="mono">EXAMPLE</span></div>
+              <div class="lt-row h"><span>접속 일시</span><span>계정</span><span>수행 업무</span></div>
+              <div class="lt-row"><span class="t">11.21 09:02</span><span>민원담당 A</span><span class="act">로그인</span></div>
+              <div class="lt-row"><span class="t">11.21 09:05</span><span>민원담당 A</span><span class="act">조회</span></div>
+              <div class="lt-row"><span class="t">11.21 09:31</span><span>민원담당 A</span><span class="act">생성</span></div>
+              <div class="lt-row"><span class="t">11.21 10:14</span><span>관리자 B</span><span class="act">설정 변경</span></div>
+              <div class="lt-row new"><span class="t">11.21 10:20</span><span>관리자 B</span><span class="act">내려받기</span></div>
+              <div class="vis-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg><span>고치거나 지울 수 없는 기록</span><span class="fmt"><span>CSV</span><span>XLSX</span></span></div>
+            </div>
+            <h4>접속 기록 자동 작성</h4>
+            <p>로그인, 조회, 생성, 내려받기, 설정 변경 같은 작업마다 계정·접속 일시·접속지·수행 업무를 자동으로 남깁니다. 기록은 고치거나 지울 수 없게 보관하고, 관리자는 CSV·XLSX로 내려받아 점검합니다.</p>
+          </article>
+          <article class="log-card" data-reveal data-delay="90">
+            <div class="log-vis rep" aria-hidden="true">
+              <div class="vis-top"><b>민원 처리 통계 보고서</b><span class="mono">EXAMPLE</span></div>
+              <div class="rep-tabs"><span class="on">개요</span><span>활동</span><span>품질</span><span>콘텐츠</span></div>
+              <div class="rep-kpis"><div><small>처리 건수</small><b>○○건</b></div><div><small>답변 생성</small><b>○○건</b></div><div><small>답변 확정</small><b>○○건</b></div></div>
+              <div class="rep-chart"><i style="--h:.42"></i><i style="--h:.58"></i><i style="--h:.5"></i><i style="--h:.74"></i><i style="--h:.66"></i><i style="--h:.88"></i><i style="--h:.7"></i><i style="--h:.94"></i><i style="--h:.8"></i><i style="--h:1"></i></div>
+              <div class="vis-foot"><span class="fmt"><span>XLSX</span><span>CSV</span><span class="on">PDF</span></span><span class="why">내려받기 사유 입력</span></div>
+            </div>
+            <h4>통계 보고서 내려받기</h4>
+            <p>기간과 범위를 정해 처리 현황 통계를 XLSX·CSV·PDF로 내려받습니다. PDF는 개요·활동·품질·콘텐츠의 핵심 지표와 그래프, 수치 표를 한 보고서로 묶습니다. 내려받을 때 입력한 사유도 기록으로 남습니다.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="avail" data-reveal>
+        <p><strong>기관 내부 환경에 설치하는 온프레미스 시스템</strong><span>설치 환경과 도입 절차는 문의해 주세요.</span></p>
+        <a class="btn primary" href="#contact">이용·도입 문의 <span class="arr" aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lw section" id="lightwork" aria-labelledby="lw-title">
+    <div class="wrap">
+      <p class="eyebrow">SERVICE 02 · LIGHTWORK</p>
+      <div class="lw-top">
+        <div class="lw-copy" data-reveal>
+          <p class="kicker" style="margin-top:18px"><img src="assets/brand/lightwork_program.png" width="36" height="36" alt="">라이트워크 프로그램<span class="pill">AI 업무 프로그램</span></p>
+          <h2 id="lw-title">문서·업무·일정을 한곳에.<br><span class="hl">AI 비서와 함께 일합니다.</span></h2>
+          <p class="big-lead">라이트워크 프로그램은 팀의 <strong>문서, 프로젝트·업무, 팀 캘린더, 메일, GitHub</strong>를 한 화면에 모은 클라우드 기반 업무 프로그램입니다. <strong>AI 비서</strong>는 채팅을 통해 앱 내의 기능을 대신 처리할 수 있습니다.</p>
+          <ul class="traits">
+            <li><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="18" r="2"/></svg></span><span><b>단계별로 처리</b><span>요청을 문서 만들기, 업무 추가 같은 작업 단위로 나눠 차례로 실행합니다.</span></span></li>
+            <li><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-4 3v-3H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><span><b>업무부터 설정까지</b><span>업무·문서는 물론 팀 일정, 회의 녹음, 앱 설정도 요청으로 바꿉니다.</span></span></li>
+            <li><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span><span><b>한 번에 되돌리기</b><span>실행 결과가 마음에 들지 않으면 이전 상태로 돌아갑니다.</span></span></li>
+          </ul>
+        </div>
+        <div data-reveal>
+          <p class="visually-hidden">아래 그래픽은 AI 비서에게 회의록 문서를 만들고 할 일을 업무로 등록해 달라고 요청하면, AI 비서가 세 단계로 나눠 차례로 처리하는 예시를 보여 줍니다.</p>
+          <div class="agent" aria-hidden="true">
+            <div class="agent-head"><svg><use href="#spark"/></svg>AI 비서 <kbd>Ctrl J</kbd><span class="ex">EXAMPLE</span></div>
+            <div class="msgs">
+              <div class="msg user">기획 회의 회의록 문서를 만들고, 나온 할 일은 업무로 등록해 줘</div>
+              <div class="msg ai">
+                <div class="ai-who"><svg><use href="#spark"/></svg>AI 비서</div>
+                <div class="thinking"><i></i><i></i><i></i></div>
+                <div class="ai-body">
+                  <p>3단계로 나눠 바로 처리할게요.</p>
+                  <ol class="plan">
+                    <li class="ok"><span class="st"></span><span><span class="k">문서 만들기</span><span class="v">11월 기획 회의 회의록</span></span></li>
+                    <li class="ok"><span class="st"></span><span><span class="k">업무 추가 · 기획 프로젝트</span><span class="v">홈페이지 시안 정리</span></span></li>
+                    <li class="ok"><span class="st"></span><span><span class="k">업무 추가 · 기획 프로젝트</span><span class="v">QA 일정 확인</span></span></li>
+                  </ol>
+                  <div class="done-row"><span>3단계를 모두 실행했어요.</span><span class="undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>되돌리기</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="composer"><span class="txt" data-ph="AI 비서에게 요청하기"></span><span class="send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </div>
+          <p class="agent-note">AI 비서의 작동 방식을 설명하는 그래픽입니다. 실제 화면이 아니며, 대화 문구는 예시입니다.</p>
+        </div>
+      </div>
+
+      <div class="lw-screens">
+        <div data-reveal>
+          <div class="shot-tabs auto" role="tablist" aria-label="라이트워크 프로그램 화면">
+            <button type="button" role="tab" id="tab-0" aria-controls="shot-panel" aria-selected="true">대시보드<span class="bar"></span></button>
+            <button type="button" role="tab" id="tab-1" aria-controls="shot-panel" aria-selected="false" tabindex="-1">문서 편집<span class="bar"></span></button>
+            <button type="button" role="tab" id="tab-2" aria-controls="shot-panel" aria-selected="false" tabindex="-1">팀 캘린더<span class="bar"></span></button>
+            <button type="button" role="tab" id="tab-3" aria-controls="shot-panel" aria-selected="false" tabindex="-1">메일<span class="bar"></span></button>
+            <button type="button" role="tab" id="tab-4" aria-controls="shot-panel" aria-selected="false" tabindex="-1">GitHub<span class="bar"></span></button>
+          </div>
+          <div class="frame">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>LightWork</span></div>
+            <div id="shot-panel" role="tabpanel" aria-labelledby="tab-0">
+              <button class="shot-btn" type="button" data-title="라이트워크 프로그램 화면" data-cap="실제 프로그램 화면입니다. 테스트 데이터로 구성했으며, 업데이트에 따라 달라질 수 있습니다.">
+                <span class="shot-stage">
+                  <img class="on" src="assets/lw/lightwork_dashboard.png" width="1920" height="1032" decoding="async" alt="라이트워크 대시보드 화면. 이번 주 일정, 기한이 가까운 업무, 최근 문서와 프로젝트 진행 상황을 한 화면에 보여 줍니다. 테스트 데이터.">
+                  <img src="assets/lw/lightwork_doc_editor.png" width="1920" height="1080" loading="lazy" decoding="async" alt="라이트워크 문서 편집 화면. 테스트 데이터.">
+                  <img src="assets/lw/lightwork_calendar.png" width="1920" height="1080" loading="lazy" decoding="async" alt="라이트워크 팀 캘린더 화면. 테스트 데이터.">
+                  <img src="assets/lw/lightwork_mail.png" width="1920" height="1080" loading="lazy" decoding="async" alt="라이트워크 메일 화면. 받은편지함, 메일 본문, 메일과 연결된 업무를 보여 줍니다. 테스트 데이터.">
+                  <img src="assets/lw/lightwork_github.png" width="1920" height="1080" loading="lazy" decoding="async" alt="라이트워크 GitHub 화면. 테스트 데이터.">
+                </span>
+                <span class="zoom" aria-hidden="true">크게 보기 ↗</span>
+              </button>
+            </div>
+          </div>
+          <p class="screens-cap">실제 프로그램 화면입니다. 테스트 데이터로 구성했으며, 업데이트에 따라 달라질 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="feat-head" data-reveal>
+        <h3>라이트워크 프로그램 하나로 하는 일</h3>
+      </div>
+      <ul class="feat-grid">
+        <li class="feat" data-reveal><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.5 3.9 2.4 5.8 6.3 6.3-3.9.5-5.8 2.4-6.3 6.3-.5-3.9-2.4-5.8-6.3-6.3C9.6 8.8 11.5 6.9 12 3Z"/><path d="M18.5 15.5c.3 1.6 1 2.3 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5Z"/></svg></span><div><h4>AI 비서 <span class="ai-badge">AI</span></h4><p>Ctrl J로 불러, 하고 싶은 일을 문장으로 요청합니다.</p></div></li>
+        <li class="feat" data-reveal data-delay="60"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><h4>문서 함께 쓰기 <span class="ai-badge">AI</span></h4><p>여러 사람이 한 문서를 함께 편집하고 누가 편집 중인지 봅니다. AI로 문서 서식을 다듬을 수 있습니다.</p></div></li>
+        <li class="feat" data-reveal data-delay="120"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2"/><circle cx="5" cy="18" r="1.2"/></svg></span><div><h4>프로젝트·업무</h4><p>프로젝트별 업무와 기한, 진행 상황을 대시보드에서 한눈에 확인합니다.</p></div></li>
+        <li class="feat" data-reveal><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><h4>팀 캘린더 <span class="ai-badge">AI</span></h4><p>Google Calendar를 연결해 팀 일정을 함께 보고, AI로 일정을 만들 수 있습니다.</p></div></li>
+        <li class="feat" data-reveal data-delay="60"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></span><div><h4>회사 메일</h4><p>메일을 주고받으며 프로젝트·업무와 연결하고, 받은 메일로 바로 업무를 만듭니다.</p></div></li>
+        <li class="feat" data-reveal data-delay="120"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-11.2 7.5"/></svg></span><div><h4>GitHub 연동</h4><p>리포지토리의 브랜치와 PR 현황을 확인하고 알림을 받습니다.</p></div></li>
+        <li class="feat" data-reveal><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div><h4>회의 받아 적기</h4><p>회의를 녹음하고 받아 적은 내용으로 문서를 시작합니다.</p></div></li>
+        <li class="feat" data-reveal data-delay="60"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><div><h4>통합 검색</h4><p>문서와 업무를 한 번에 찾습니다.</p></div></li>
+        <li class="feat" data-reveal data-delay="120"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><h4>Windows 데스크톱 앱</h4><p>Windows PC에 설치한 데스크톱 앱에서 팀의 작업 공간을 함께 씁니다.</p></div></li>
+      </ul>
+
+      <div class="avail" data-reveal>
+        <p><strong>실제 업무에 쓰고 있는 프로그램입니다</strong><span>기능이나 활용 방법이 궁금하면 문의해 주세요.</span></p>
+        <a class="btn solid" href="#contact">라이트워크 프로그램 문의 <span class="arr" aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section records" id="records" aria-labelledby="records-title">
+    <div class="wrap">
+      <div class="records-head">
+        <div>
+          <p class="eyebrow">RECENT RECORDS</p>
+          <h2 id="records-title">라이트워크의<br><span class="hl">최근 기록</span></h2>
+        </div>
+        <div class="records-side">
+          <p class="records-stat"><!--RSTAT-->지금까지 8건 · 수상 3 · 서비스 3 · 세미나 1 · 설립 1<!--/RSTAT--></p>
+          <a class="records-all" href="portfolio.html">전체 기록 보기 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <ol class="recent-list">
+        <!--RECENT-->
+        <li data-reveal><a class="recent c2" href="portfolio.html#rec-0">
+            <span class="recent-meta"><span>2026.09</span><span class="recent-cat">서비스</span></span>
+            <h3 class="recent-title"><span class="recent-icon"><img src="assets/brand/lightwork_program.png" width="20" height="20" alt=""></span><span>사내 업무 도구 개발 (프로젝트 라이트워크)</span></h3>
+            <span class="recent-sub">2인 이상의 인원이 클라우드 서버를 이용한 노션라이크 업무 프로그램</span>
+            <span class="recent-foot"><span class="ph">사진 7장</span><span>포트폴리오에서 보기 <span class="go" aria-hidden="true">→</span></span></span>
+          </a></li>
+        <li data-reveal data-delay="90"><a class="recent c5" href="portfolio.html#rec-1">
+            <span class="recent-meta"><span>2026.09</span><span class="recent-cat">설립</span></span>
+            <h3 class="recent-title"><span class="recent-icon"><img src="assets/brand/lightwork-logo-color.svg" width="20" height="20" alt=""></span><span>회사 설립</span></h3>
+            <span class="recent-sub">설립 시작</span>
+            <span class="recent-foot"><span class="ph"></span><span>포트폴리오에서 보기 <span class="go" aria-hidden="true">→</span></span></span>
+          </a></li>
+        <li data-reveal data-delay="180"><a class="recent c0" href="portfolio.html#rec-2">
+            <span class="recent-meta"><span>2026.08</span><span class="recent-cat">수상</span></span>
+            <h3 class="recent-title"><span>청년 창업 심화 캠프 수상</span></h3>
+            <span class="recent-sub">주최 사하구청 · 민원팩토리로 참가</span>
+            <span class="recent-foot"><span class="ph"></span><span>포트폴리오에서 보기 <span class="go" aria-hidden="true">→</span></span></span>
+          </a></li>
+        <!--/RECENT-->
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-title" style="padding-top:0">
+    <div class="wrap" style="padding-top:clamp(56px,7vw,96px)">
+      <div class="contact-card" data-reveal>
+        <div>
+          <p class="eyebrow">CONTACT US</p>
+          <h2 id="contact-title">어떤 업무를<br><span class="hl">AI로 가볍게 만들고 싶으신가요?</span></h2>
+        </div>
+        <div>
+          <dl class="topics">
+            <div><dt>민원팩토리 이용·도입 문의</dt><dd>사용하려는 기관과 업무를 적어 주세요.</dd></div>
+            <div><dt>라이트워크 프로그램 문의</dt><dd>팀에서 쓰고 싶은 기능이 있다면 함께 보내 주세요.</dd></div>
+            <div><dt>AI 소프트웨어 협업 제안</dt><dd>AI로 풀고 싶은 업무와 제안 내용을 알려 주세요.</dd></div>
+          </dl>
+          <div class="email-row"><span class="email" id="email-text">biz@lightwork.co.kr</span><button class="copy-btn" type="button" id="copy-email">주소 복사</button></div>
+          <p class="email-help">메일 앱에서 위 주소로 문의를 보내 주세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="company">주식회사 라이트워크</p>
+      <dl>
         <div><dt>대표</dt><dd>김수빈</dd></div>
         <div><dt>사업자등록번호</dt><dd>161-86-04101</dd></div>
-        <div class="company-address"><dt>주소</dt><dd>부산광역시 사하구 하신중앙로 324 2층 C-5호</dd></div>
-        <div><dt>이메일</dt><dd><a href="mailto:biz@lightwork.co.kr">biz@lightwork.co.kr</a></dd></div>
+        <div><dt>주소</dt><dd>부산광역시 사하구 하신중앙로 324 2층 201호</dd></div>
+        <div><dt>이메일</dt><dd>biz@lightwork.co.kr</dd></div>
       </dl>
     </div>
-    <div class="footer-bottom"><a class="brand" href="#home" aria-label="라이트워크 첫 화면"><img class="logo-light" src="./assets/brand/lightwork-logo-color.svg" width="24" height="26" alt=""><img class="logo-dark" src="./assets/brand/lightwork-logo-white.svg" width="24" height="26" alt=""><span class="wordmark">LIGHT<span>WORK</span></span></a><p>일을 가볍게. 시간을 당신에게.</p></div>
-  </footer>
+    <div>
+      <a class="brand" href="#home" aria-label="라이트워크 첫 화면"><svg aria-hidden="true"><use href="#lw-logo"/></svg><span class="wordmark">LIGHT<span>WORK</span></span></a>
+      <p class="slogan">AI 소프트웨어로 일을 가볍게. 시간을 당신에게.</p>
+    </div>
+  </div>
+</footer>
 
-  <dialog class="info-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-copy">
-    <button class="dialog-close" type="button" aria-label="안내 닫기" autofocus>×</button>
-    <p class="eyebrow">LIGHTWORK</p><h2 id="dialog-title"></h2><p id="dialog-copy"></p>
-    <button class="dialog-confirm primary-link" type="button">확인</button>
-  </dialog>
-  <dialog class="screenshot-dialog" aria-labelledby="screenshot-title" aria-describedby="screenshot-help">
-    <button class="dialog-close" type="button" aria-label="화면 닫기" autofocus>×</button>
-    <div class="screenshot-toolbar"><div><p class="eyebrow">MINWON FACTORY</p><h2 id="screenshot-title">답변 검토·수정 화면</h2></div><button class="screenshot-zoom" type="button" aria-pressed="false">원본 크기로 확대</button></div>
-    <p id="screenshot-help">샘플 데이터로 구성한 시연 화면입니다. 원본 크기로 확대하면 스크롤하여 세부 내용을 볼 수 있습니다.</p>
-    <div class="screenshot-viewport" tabindex="0" role="region" aria-label="민원팩토리 답변 결과 확대 이미지"><img src="./assets/screenshots/minwon-answer-result.png" width="1913" height="917" loading="lazy" alt="민원팩토리 답변 결과 화면. 답변 편집 영역과 최종 답변, 카테고리, 답변 요지 패널."></div>
-  </dialog>
-  <noscript><p class="noscript-note">추가 안내를 열려면 JavaScript를 활성화해 주세요. 민원팩토리 이용·도입 문의는 안내된 이메일로 보내실 수 있습니다.</p></noscript>
+<dialog class="lightbox" aria-labelledby="lb-title">
+  <div class="lb-bar"><strong id="lb-title">화면 크게 보기</strong><button class="lb-close" type="button" aria-label="닫기">×</button></div>
+  <div class="lb-body"><img alt=""></div>
+  <p class="lb-cap"></p>
+</dialog>
 </body>
 </html>

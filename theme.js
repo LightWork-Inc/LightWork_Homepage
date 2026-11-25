@@ -1,40 +1,46 @@
-// Apply the theme before styles paint to avoid a bright flash on dark visits.
+// Loaded in <head> on both pages, before the page paints.
+// Without a pick the CSS follows the device setting (prefers-color-scheme); a theme picked with the
+// header button is kept in localStorage and set as data-theme on <html>.
 (() => {
   const storageKey = 'lightwork-theme';
-  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-  let preference;
+  const root = document.documentElement;
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const valid = (value) => value === 'light' || value === 'dark';
   try {
-    preference = localStorage.getItem(storageKey);
-  } catch { /* The theme still works when browser storage is unavailable. */ }
-  if (!['light', 'dark'].includes(preference)) preference = null;
+    const saved = localStorage.getItem(storageKey);
+    if (valid(saved)) root.dataset.theme = saved;
+  } catch { /* Storage blocked: the button still switches the current page. */ }
 
-  function applyTheme() {
-    const dark = preference ? preference === 'dark' : systemTheme.matches;
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#091827' : '#fafbf8';
+  // Arriving through the page transition: skip the hero entrance so only the transition moves.
+  window.addEventListener('pagereveal', (event) => { if (event.viewTransition) root.classList.add('vt'); });
+
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches);
+  function sync() {
+    const dark = isDark();
     const button = document.querySelector('.theme-toggle');
     if (button) {
-      button.hidden = false;
       button.setAttribute('aria-pressed', String(dark));
-      button.title = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
+      button.title = dark ? '라이트 모드로 보기' : '다크 모드로 보기';
     }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? '#061a33' : '#0b2b54';
   }
 
-  applyTheme();
-  systemTheme.addEventListener('change', () => {
-    if (!preference) applyTheme();
-  });
+  systemDark.addEventListener?.('change', sync);
+  // A pick made in another tab applies here too.
   window.addEventListener('storage', (event) => {
     if (event.key !== storageKey && event.key !== null) return;
-    preference = ['light', 'dark'].includes(event.newValue) ? event.newValue : null;
-    applyTheme();
+    if (valid(event.newValue)) root.dataset.theme = event.newValue;
+    else delete root.dataset.theme;
+    sync();
   });
   document.addEventListener('DOMContentLoaded', () => {
-    applyTheme();
-    document.querySelector('.theme-toggle').addEventListener('click', () => {
-      preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(storageKey, preference); } catch { /* Session-only fallback. */ }
-      applyTheme();
+    sync();
+    document.querySelector('.theme-toggle')?.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem(storageKey, next); } catch { /* Kept for this page only. */ }
+      sync();
     });
   });
 })();

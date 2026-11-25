@@ -9,6 +9,7 @@
     "dev": "node scripts/server.mjs",
     "start": "node scripts/server.mjs",
     "build": "node scripts/build.mjs",
+    "check:portfolio": "node scripts/portfolio.mjs",
     "preview": "node scripts/server.mjs --dist"
   }
 }
