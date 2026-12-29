@@ -9,7 +9,7 @@ const project = path.resolve(fileURLToPath(new URL('../', import.meta.url)));
 const isPreview = process.argv.includes('--dist');
 const root = isPreview ? path.join(project, 'dist') : project;
 const port = Number(process.env.PORT || (isPreview ? 4173 : 8501));
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const clients = new Set();
 const session = Date.now().toString(36);
 let revision = 0;

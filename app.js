@@ -19,7 +19,7 @@
 
   // Where am I: the menu underlines the part of the page being read (the portfolio page marks its own item).
   const spyLinks = [...nav.querySelectorAll('a[data-spy]')];
-  const spyParts = [['about', 'about'], ['products', 'products'], ['minwon', 'products'], ['lightwork', 'products'], ['records', 'records'], ['contact', null]]
+  const spyParts = [['about', 'about'], ['products', 'products'], ['minwon', 'products'], ['lightwork', 'products'], ['docfind', 'products'], ['records', 'records'], ['contact', null]]
     .map(([id, group]) => ({ el: document.getElementById(id), group })).filter((p) => p.el);
   let spyQueued = false;
   function spy() {
@@ -169,13 +169,13 @@
     rest(); run();
   })();
 
-  // Screen tabs (auto-advance with a progress bar; stops once the viewer picks a tab).
-  (function screens() {
-    const wrap = document.querySelector('.lw-screens');
+  // Screen tabs. A tab list with the "auto" class advances with a progress bar and stops once the viewer picks a tab
+  // (라이트워크); without it the screen changes only when picked (문서찾).
+  function screens(wrap, product) {
     const list = wrap.querySelector('[role="tablist"]');
     const tabs = [...list.querySelectorAll('[role="tab"]')];
-    const imgs = [...wrap.querySelectorAll('.shot-stage img')];
-    const panel = document.getElementById('shot-panel');
+    const panel = wrap.querySelector('[role="tabpanel"]');
+    const imgs = [...panel.querySelectorAll('img')];
     let current = 0;
     function select(n, focus) {
       current = (n + tabs.length) % tabs.length;
@@ -204,9 +204,11 @@
     panel.querySelector('.shot-btn').addEventListener('click', (e) => {
       const btn = e.currentTarget; const img = imgs[current];
       btn.dataset.full = img.getAttribute('src'); btn.dataset.alt = img.alt;
-      btn.dataset.title = `라이트워크 프로그램 · ${tabs[current].firstChild.textContent.trim()}`;
+      btn.dataset.title = `${product} · ${tabs[current].firstChild.textContent.trim()}`;
     }, true);
-  })();
+  }
+  screens(document.querySelector('.lw-screens'), '라이트워크 프로그램');
+  screens(document.querySelector('.df-shots'), '문서찾');
 
   // Lightbox
   (function lightbox() {
@@ -234,8 +236,8 @@
     const btn = document.getElementById('copy-email');
     const text = document.getElementById('email-text');
     btn.addEventListener('click', () => {
-      const done = () => { btn.textContent = '복사했어요'; setTimeout(() => { btn.textContent = '주소 복사'; }, 1800); };
-      const fallback = () => { const r = document.createRange(); r.selectNodeContents(text); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = '주소를 선택했어요'; };
+      const done = () => { btn.textContent = '복사 완료'; setTimeout(() => { btn.textContent = '주소 복사'; }, 1800); };
+      const fallback = () => { const r = document.createRange(); r.selectNodeContents(text); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = '자동 복사하지 못했습니다. 선택된 주소를 직접 복사해 주세요.'; };
       try { navigator.clipboard.writeText(text.textContent.trim()).then(done, fallback); } catch (e) { fallback(); }
     });
   })();
